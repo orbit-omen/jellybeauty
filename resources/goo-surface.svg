@@ -1,0 +1,22 @@
+<!-- Reusable JellyBeauty SVG Glossy Pill Overlay Template -->
+<svg class="jb-goo-svg" viewBox="0 0 400 78" preserveAspectRatio="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="jb-light-fill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="color-mix(in oklab, var(--milk) 28%, white)" />
+      <stop offset="100%" stop-color="color-mix(in oklab, var(--jelly) 14%, color-mix(in oklab, var(--milk) 54%, white))" />
+    </linearGradient>
+    <linearGradient id="jb-dark-fill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="color-mix(in oklab, var(--ink) 88%, var(--jelly))" />
+      <stop offset="100%" stop-color="color-mix(in oklab, var(--ink) 74%, var(--jelly))" />
+    </linearGradient>
+  </defs>
+
+  <!-- Base pill shape (swap fill to url(#jb-dark-fill) for dark pills) -->
+  <rect x="3" y="3" width="394" height="72" rx="36" fill="url(#jb-light-fill)" />
+  <!-- Wide soft rim -->
+  <rect x="3" y="3" width="394" height="72" rx="36" fill="none" stroke="var(--jelly)" stroke-width="14" opacity="0.13" />
+  <!-- Crisp inner rim -->
+  <rect x="3" y="3" width="394" height="72" rx="36" fill="none" stroke="var(--jelly)" stroke-width="4" opacity="0.34" />
+  <!-- Top specular glint -->
+  <path d="M 38 11 H 362" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" opacity="0.72" />
+</svg>
