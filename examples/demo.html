@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en" data-theme="rose">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>JellyBeauty — Interactive Showcase</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Figtree:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../resources/jellybeauty-tokens.css" />
+    <style>
+      .jb-nav {
+        position: fixed;
+        top: 14px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: min(920px, calc(100% - 2 * var(--pad)));
+        height: 64px;
+        padding: 0 10px 0 22px;
+        border-radius: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        z-index: 20;
+      }
+
+      .jb-logo {
+        font-family: var(--fat);
+        font-size: 27px;
+        text-decoration: none;
+        color: var(--ink);
+      }
+
+      .jb-hero {
+        min-height: 100svh;
+        padding: 104px var(--pad) var(--pad);
+        display: grid;
+        grid-template-rows: auto minmax(260px, 1fr) auto;
+        justify-items: center;
+        align-items: center;
+        text-align: center;
+        gap: 16px;
+      }
+
+      .jb-sub {
+        max-width: 52ch;
+        margin: 12px auto 0;
+        font-size: clamp(18px, 1.5vw, 22px);
+        opacity: 0.92;
+      }
+
+      .jb-stage {
+        position: relative;
+        width: min(380px, 84vw);
+        height: min(380px, 46svh);
+      }
+
+      .jb-stage canvas {
+        width: 100%;
+        height: 100%;
+        display: block;
+        cursor: grab;
+        touch-action: pan-y;
+      }
+
+      .jb-stage canvas:active {
+        cursor: grabbing;
+      }
+
+      .jb-themes {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+        max-width: 720px;
+        padding: 14px 18px;
+        border-radius: 34px;
+      }
+
+      .jb-chip {
+        border: none;
+        padding: 8px 16px;
+        border-radius: 999px;
+        font: 700 15px/1 var(--text);
+        cursor: pointer;
+        background: color-mix(in oklab, var(--milk) 45%, white);
+        color: var(--ink);
+        transition: transform 0.55s var(--boing), background-color var(--flow);
+      }
+
+      .jb-chip:hover {
+        transform: scale(1.07, 0.94);
+      }
+
+      .jb-chip[aria-pressed="true"] {
+        background: var(--jelly);
+        color: var(--word);
+      }
+
+      .jb-faq {
+        max-width: 760px;
+        margin: 0 auto 80px;
+        padding: 0 var(--pad);
+        display: grid;
+        gap: 14px;
+      }
+
+      .jb-item {
+        border-radius: 28px;
+        padding: 18px 24px;
+      }
+
+      .jb-item button {
+        width: 100%;
+        border: none;
+        background: none;
+        color: inherit;
+        font: 400 22px/1.2 var(--fat);
+        text-align: left;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        cursor: pointer;
+        padding: 0;
+      }
+
+      .jb-plus {
+        display: inline-block;
+        transition: transform 0.65s var(--boing);
+      }
+
+      .jb-item[data-open="true"] .jb-plus {
+        transform: rotate(45deg);
+      }
+
+      .jb-panel {
+        display: grid;
+        grid-template-rows: 0fr;
+        transition: grid-template-rows 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .jb-item[data-open="true"] .jb-panel {
+        grid-template-rows: 1fr;
+      }
+
+      .jb-panel > div {
+        overflow: hidden;
+      }
+
+      .jb-panel p {
+        margin: 12px 0 0;
+        font-size: 17px;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="jb-nav jb-goo">
+      <a class="jb-logo" href="#top">JellyBeauty</a>
+      <div style="display: flex; gap: 10px; align-items: center;">
+        <button id="stillBtn" class="jb-chip" type="button" aria-pressed="false">
+          Hold still
+        </button>
+        <a class="jb-fat" href="#faq" style="height: 44px; font-size: 18px;">
+          How it works
+        </a>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="jb-hero">
+        <div>
+          <h1>Make any website feel alive.</h1>
+          <p class="jb-sub">
+            Poke the blob, pull hard to snap off a piece, or tap a palette below to morph the whole page at once.
+          </p>
+        </div>
+
+        <div class="jb-stage">
+          <canvas data-jelly-blob width="380" height="380" aria-label="Interactive squishy jelly blob"></canvas>
+        </div>
+
+        <div class="jb-themes jb-goo-dark" role="group" aria-label="Color themes">
+          <button class="jb-chip" data-set-theme="rose" aria-pressed="true">Rose</button>
+          <button class="jb-chip" data-set-theme="sky" aria-pressed="false">Sky</button>
+          <button class="jb-chip" data-set-theme="mint" aria-pressed="false">Mint</button>
+          <button class="jb-chip" data-set-theme="lavender" aria-pressed="false">Lavender</button>
+          <button class="jb-chip" data-set-theme="caramel" aria-pressed="false">Caramel</button>
+          <button class="jb-chip" data-set-theme="sunny" aria-pressed="false">Sunny</button>
+          <button class="jb-chip" data-set-theme="tangerine" aria-pressed="false">Tangerine</button>
+          <button class="jb-chip" data-set-theme="matcha" aria-pressed="false">Matcha</button>
+          <button class="jb-chip" data-set-theme="berry" aria-pressed="false">Berry</button>
+          <button class="jb-chip" data-set-theme="cloud" aria-pressed="false">Cloud</button>
+        </div>
+      </section>
+
+      <section id="faq" class="jb-faq" aria-label="Questions">
+        <h2 style="text-align: center; margin-bottom: 12px;">Fair questions.</h2>
+
+        <article class="jb-item jb-goo" data-open="true">
+          <button type="button">
+            Which AI agents can use JellyBeauty?
+            <span class="jb-plus">+</span>
+          </button>
+          <div class="jb-panel">
+            <div>
+              <p>Any agent that supports the open Agent Skills standard—including Claude Code, Codex CLI, Cursor, Antigravity, Gemini CLI, Windsurf, and Copilot.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="jb-item jb-goo" data-open="false">
+          <button type="button">
+            Does it require React or Three.js?
+            <span class="jb-plus">+</span>
+          </button>
+          <div class="jb-panel">
+            <div>
+              <p>No. The core tokens, glossy surfaces, spring curve, and 2D Canvas blob have zero external dependencies and drop into any stack.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <script src="../resources/jelly-blob.js"></script>
+    <script>
+      const root = document.documentElement;
+      document.querySelectorAll("[data-set-theme]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          root.dataset.theme = btn.dataset.setTheme;
+          document.querySelectorAll("[data-set-theme]").forEach((b) =>
+            b.setAttribute("aria-pressed", String(b === btn))
+          );
+        });
+      });
+
+      const stillBtn = document.getElementById("stillBtn");
+      stillBtn.addEventListener("click", () => {
+        const paused = root.getAttribute("data-motion") === "still";
+        if (paused) {
+          root.removeAttribute("data-motion");
+          stillBtn.textContent = "Hold still";
+          stillBtn.setAttribute("aria-pressed", "false");
+        } else {
+          root.setAttribute("data-motion", "still");
+          stillBtn.textContent = "Carry on";
+          stillBtn.setAttribute("aria-pressed", "true");
+        }
+      });
+
+      document.querySelectorAll(".jb-item button").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const item = btn.closest(".jb-item");
+          const isOpen = item.getAttribute("data-open") === "true";
+          document.querySelectorAll(".jb-item").forEach((el) => el.setAttribute("data-open", "false"));
+          item.setAttribute("data-open", String(!isOpen));
+        });
+      });
+    </script>
+  </body>
+</html>
